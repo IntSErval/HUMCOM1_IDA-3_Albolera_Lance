@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- NOTE: <head> holds info about the page; nothing in it shows on screen. charset lets curly quotes, ©
+       and é display correctly. -->
+  <meta charset="UTF-8">
+  <!-- NOTE: makes phones use their real screen width instead of zooming out to a desktop-sized page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- NOTE: the text on the browser tab -->
+  <title>Your Account | La Peace</title>
+  <!-- NOTE: the short summary search engines show under the link -->
+  <meta name="description" content="Sign in or create a La Peace account.">
+  <!-- NOTE: connects to Google Fonts early, then loads the 2 site fonts: Cormorant Garamond (display & serif text) and Jost (body & UI text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <!-- NOTE: blank tab icon, so the browser does not ask for a missing favicon.ico -->
+  <link rel="icon" href="data:,">
+  <!-- NOTE: all styling for every page comes from the one shared style.css -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<!-- NOTE: inner page. Header, footer and help panel are the same on every page. -->
+  <!-- NOTE: hidden drawings reused on the page. <symbol> defines one, and <use href="#flower"/> stamps a
+       copy wherever it is needed. Copies take the text color of where they sit (currentColor). -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <symbol id="flower" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(72 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(144 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(216 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(288 50 42)" />
+      <circle pathLength="1" cx="50" cy="42" r="5" />
+      <path pathLength="1" d="M50 60 C50 72 48 84 46 97" />
+      <path pathLength="1" d="M49 73 C38 66 30 70 25 78 C36 81 44 79 49 73 Z" />
+      <path pathLength="1" d="M48 85 C58 79 68 81 73 87 C62 91 54 90 48 85 Z" />
+    </symbol>
+    <!-- NOTE: thin X icon used by every Close button -->
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+      stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+  </svg>
+
+  <!-- NOTE: hidden until a keyboard user presses Tab; jumps straight past the menu to the main content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NOTE: navy bar at the very top with the shipping and returns promise, stated up front so there are no
+       hidden costs -->
+  <div class="announce" role="region" aria-label="Shipping and returns">
+    <p>Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days
+      <a href="shipping-returns.html">How it works</a></p>
+  </div>
+
+  <!-- NOTE: the header sticks to the top while you scroll. Logo centred, categories below, account /
+       wishlist / bag on the right. -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <!-- NOTE: phone menu without JavaScript: tapping the ☰ label ticks this hidden checkbox, and the CSS
+           slides the menu open while it is ticked -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+
+      <!-- NOTE: logo = "La" + flower drawing + "Peace". Clicking it returns to the home page. -->
+      <a class="logo" href="../index.html">La<svg class="logo-flower" aria-hidden="true">
+          <use href="#flower" />
+        </svg>Peace</a>
+
+      <!-- NOTE: account, wishlist and bag icons. data-tip shows a small label on hover or keyboard focus;
+           aria-label gives screen readers the same name. -->
+      <div class="nav-icons">
+        <a href="account.html" class="tip" data-tip="Your account" aria-label="Your account" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+          </svg>
+        </a>
+        <a href="wishlist.html" class="tip" data-tip="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+          </svg>
+        </a>
+        <!-- NOTE: on inner pages the bag opens its own page (bag.html) instead of the home page's drawer -->
+        <a href="bag.html" class="tip" data-tip="Your bag: 1 item" aria-label="Your bag, 1 item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l-1 13H6z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-count" aria-hidden="true">1</span>
+        </a>
+      </div>
+
+      <!-- NOTE: category links. Each opens the home page and jumps to that section (index.html#women and so
+           on). -->
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li class="nav-item">
+          <a href="../index.html#women">Collections</a>
+          <ul class="nav-sub">
+            <li><a href="../index.html#women">Women</a></li>
+            <li><a href="../index.html#men">Men</a></li>
+            <li><a href="../index.html#kids">Kids &amp; Baby</a></li>
+            <li><a href="../index.html#home">Home</a></li>
+            <li><a href="../index.html#gifts">Gifts</a></li>
+            <li><a href="../index.html#discover">Discover</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="our-story.html">The House</a>
+          <ul class="nav-sub">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="craftsmanship.html">Craftsmanship</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="contact.html">Client Services</a>
+          <ul class="nav-sub">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a href="order-tracking.html">Order Tracking</a></li>
+            <li><a href="appointment.html">Book an Appointment</a></li>
+            <li><a href="bag.html">Your Bag</a></li>
+            <li><a href="account.html" aria-current="page">Your Account</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="company-information.html">Legal</a>
+          <ul class="nav-sub">
+            <li><a href="company-information.html">Company Information</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="privacy.html">Privacy Notice</a></li>
+            <li><a href="privacy-request.html">Privacy Rights Request</a></li>
+            <li><a href="accessibility.html">Accessibility Statement</a></li>
+            <li><a href="privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#faq">Help &amp; FAQ</a></li>
+        <li><a href="../index.html#sale" class="nav-sale">Sale</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- NOTE: the main content of this page. id="main" is where the skip link lands. -->
+  <main id="main">
+    <!-- NOTE: title band at the top of the page. Its lines rise in one after another on load; style="--d:N"
+         sets each line's place in that order. The empty <i> cells in .trail make the cursor trail. -->
+    <section class="page-hero has-trail" aria-labelledby="page-title">
+      <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <!-- NOTE: breadcrumb (Home / Section / This page): shows where you are and gives a one-click way back.
+           aria-current="page" marks this page. -->
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../index.html">Home</a></li><li aria-current="page">Your Account</li></ol></nav>
+      <p class="eyebrow">Your account</p>
+      <h1 id="page-title">Your Account</h1>
+      <p>One place for orders, returns, appointments and your wishlist.</p>
+    </section>
+    <!-- NOTE: sign in and create account side by side (stacked on phones) -->
+    <div class="account-grid container">
+      <!-- NOTE: white card holding a form and its thank-you message -->
+      <div class="form-card">
+        <h2>Sign in</h2>
+        <p>Welcome back. Track orders, start returns and keep your wishlist on every device.</p>
+        <!-- NOTE: nothing is sent anywhere. The browser first checks the required fields, then submitting
+             jumps the address to #signin-done, and CSS (:target) swaps this form for the thank-you message
+             below. -->
+        <form action="#signin-done">
+          <div class="field">
+            <label class="field-label" for="s-email">Email address</label>
+            <input class="input" id="s-email" type="email" required autocomplete="email" placeholder="name@example.com">
+            <!-- NOTE: error messages stay hidden until a field is filled in wrongly (CSS :user-invalid), so
+                 nobody is scolded before they type -->
+            <p class="field-error">Enter an email like name@example.com</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="s-pass">Password</label>
+            <!-- NOTE: type="password" hides what you type; autocomplete lets password managers fill it in -->
+            <input class="input" id="s-pass" type="password" required autocomplete="current-password">
+            <p class="field-error">Enter your password</p>
+          </div>
+          <button class="btn btn-block" type="submit">Sign in</button>
+          <p class="field-hint">Forgotten your password? <a class="btn-text" href="contact.html">Ask a client adviser</a></p>
+        </form>
+        <!-- NOTE: thank-you message, hidden until the address ends in this id (CSS :target). role="status"
+             makes screen readers announce it. -->
+        <div class="form-done" id="signin-done" role="status">
+          <h3>Welcome back</h3>
+          <p>You are signed in. This is a demo, so no account was checked.</p>
+          <a class="link-cta" href="order-tracking.html">Track an order</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <h2>Create an account</h2>
+        <p>It takes a minute. You can also check out as a guest.</p>
+        <!-- NOTE: nothing is sent anywhere. The browser first checks the required fields, then submitting
+             jumps the address to #create-done, and CSS (:target) swaps this form for the thank-you message
+             below. -->
+        <form action="#create-done">
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="n-first">First name</label>
+              <input class="input" id="n-first" required autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label class="field-label" for="n-last">Last name</label>
+              <input class="input" id="n-last" required autocomplete="family-name">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="n-email">Email address</label>
+            <input class="input" id="n-email" type="email" required autocomplete="email" placeholder="name@example.com">
+            <p class="field-error">Enter an email like name@example.com</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="n-pass">Password</label>
+            <input class="input" id="n-pass" type="password" required minlength="8" autocomplete="new-password" aria-describedby="n-pass-hint">
+            <p class="field-hint" id="n-pass-hint">At least 8 characters.</p>
+            <p class="field-error">Use at least 8 characters</p>
+          </div>
+          <!-- NOTE: optional and unticked by default (no pre-ticked boxes) -->
+          <label class="check"><input type="checkbox"> <span>Send me the monthly letter <span class="muted">(optional)</span></span></label>
+          <p class="field-hint">By creating an account you agree to our <a class="btn-text" href="terms.html">Terms of Use</a> and have read our <a class="btn-text" href="privacy.html">Privacy Notice</a>.</p>
+          <button class="btn btn-block" type="submit">Create account</button>
+        </form>
+        <!-- NOTE: thank-you message, hidden until the address ends in this id (CSS :target). role="status"
+             makes screen readers announce it. -->
+        <div class="form-done" id="create-done" role="status">
+          <h3>Welcome to La Peace</h3>
+          <p>Your account is ready. This is a demo, so no account was created.</p>
+          <a class="link-cta" href="../index.html#gifts">Discover the Gift Edit</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- NOTE: footer, the same on every page -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <!-- NOTE: line, flower, line. The two empty <span>s become the lines in CSS. -->
+      <div class="footer-ornament" aria-hidden="true"><span></span><svg>
+          <use href="#flower" />
+        </svg><span></span></div>
+
+      <!-- NOTE: the brand quote, shown large; <cite> names who said it -->
+      <blockquote class="footer-quote">
+        <p>“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”</p>
+        <cite>— Aristotle</cite>
+      </blockquote>
+
+      <!-- NOTE: every link opens a real page. class="sweep" gives each one the moving gold underline. -->
+      <div class="footer-cols">
+        <div>
+          <p class="footer-logo">La Peace</p>
+          <p class="footer-blurb">Timeless fashion for men, women, children and the home. Designed slowly, made to last.
+          </p>
+        </div>
+        <div>
+          <h2>Client services</h2>
+          <ul>
+            <li><a class="sweep" href="contact.html">Contact Us</a></li>
+            <li><a class="sweep" href="shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a class="sweep" href="order-tracking.html">Order Tracking</a></li>
+            <li><a class="sweep" href="appointment.html">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>The house</h2>
+          <ul>
+            <li><a class="sweep" href="our-story.html">Our Story</a></li>
+            <li><a class="sweep" href="craftsmanship.html">Craftsmanship</a></li>
+            <li><a class="sweep" href="sustainability.html">Sustainability</a></li>
+            <li><a class="sweep" href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a class="sweep" href="company-information.html">Company Information</a></li>
+            <li><a class="sweep" href="terms.html">Terms of Use</a></li>
+            <li><a class="sweep" href="privacy.html">Privacy Notice</a></li>
+            <li><a class="sweep" href="privacy-request.html">Privacy Rights Request</a></li>
+            <li><a class="sweep" href="accessibility.html">Accessibility Statement</a></li>
+            <li><a class="sweep" href="privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NOTE: privacy link, copyright and a line saying the brand is fictional -->
+      <div class="footer-bottom">
+        <p><a href="privacy.html">Read the La Peace Privacy Notice</a> or <a href="contact.html">contact us</a></p>
+        <p>© Copyright 2026 La Peace Media LLC</p>
+        <p class="footer-demo">A class project. La Peace is a fictional brand; its policies are examples, not legal advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTE: Help button fixed to the bottom-right corner. popovertarget="help" opens the help panel below,
+       no JavaScript needed. -->
+  <button type="button" class="help-fab" popovertarget="help">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+      <circle cx="12" cy="17" r=".6" fill="currentColor" />
+    </svg>
+    Help
+  </button>
+
+  <!-- NOTE: help panel, a built-in HTML popover: hidden until opened, and Esc or a click outside closes it.
+       Quick answers first, then the FAQ and a person. -->
+  <div class="panel help-panel" id="help" popover role="dialog" aria-labelledby="help-title">
+    <div class="panel-head">
+      <h2 id="help-title">How can we help?</h2>
+      <button type="button" class="close" popovertarget="help" popovertargetaction="hide">
+        <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+      </button>
+    </div>
+    <!-- NOTE: three quick answers: <dt> is the topic, <dd> the answer -->
+    <dl class="quick-answers">
+      <div><dt>Shipping</dt><dd>Free over $300, otherwise $15. Arrives in 2 to 4 business days.</dd></div>
+      <div><dt>Returns</dt><dd>Free within 30 days, unworn with tags.</dd></div>
+      <div><dt>Sizing</dt><dd>Between sizes? Take the larger in tailoring, your usual in knitwear.</dd></div>
+      <div><dt>Contact</dt><dd>1-800-555-0142 · clientservices@lapeace.example</dd></div>
+    </dl>
+    <div class="panel-links">
+      <a class="btn btn-block" href="../index.html#faq">See all questions</a>
+      <a class="link-cta" href="contact.html">Talk to a client adviser</a>
+    </div>
+  </div>
+
+</body>
+
+</html>

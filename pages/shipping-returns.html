@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- NOTE: <head> holds info about the page; nothing in it shows on screen. charset lets curly quotes, ©
+       and é display correctly. -->
+  <meta charset="UTF-8">
+  <!-- NOTE: makes phones use their real screen width instead of zooming out to a desktop-sized page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- NOTE: the text on the browser tab -->
+  <title>Shipping & Returns | La Peace</title>
+  <!-- NOTE: the short summary search engines show under the link -->
+  <meta name="description" content="La Peace shipping costs and times, free 30-day returns, refunds and exchanges.">
+  <!-- NOTE: connects to Google Fonts early, then loads the 2 site fonts: Cormorant Garamond (display & serif text) and Jost (body & UI text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <!-- NOTE: blank tab icon, so the browser does not ask for a missing favicon.ico -->
+  <link rel="icon" href="data:,">
+  <!-- NOTE: all styling for every page comes from the one shared style.css -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<!-- NOTE: inner page. Header, footer and help panel are the same on every page. -->
+  <!-- NOTE: hidden drawings reused on the page. <symbol> defines one, and <use href="#flower"/> stamps a
+       copy wherever it is needed. Copies take the text color of where they sit (currentColor). -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <symbol id="flower" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(72 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(144 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(216 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(288 50 42)" />
+      <circle pathLength="1" cx="50" cy="42" r="5" />
+      <path pathLength="1" d="M50 60 C50 72 48 84 46 97" />
+      <path pathLength="1" d="M49 73 C38 66 30 70 25 78 C36 81 44 79 49 73 Z" />
+      <path pathLength="1" d="M48 85 C58 79 68 81 73 87 C62 91 54 90 48 85 Z" />
+    </symbol>
+    <!-- NOTE: thin X icon used by every Close button -->
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+      stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+  </svg>
+
+  <!-- NOTE: hidden until a keyboard user presses Tab; jumps straight past the menu to the main content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NOTE: navy bar at the very top with the shipping and returns promise, stated up front so there are no
+       hidden costs -->
+  <div class="announce" role="region" aria-label="Shipping and returns">
+    <p>Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days
+      <a href="shipping-returns.html">How it works</a></p>
+  </div>
+
+  <!-- NOTE: the header sticks to the top while you scroll. Logo centred, categories below, account /
+       wishlist / bag on the right. -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <!-- NOTE: phone menu without JavaScript: tapping the ☰ label ticks this hidden checkbox, and the CSS
+           slides the menu open while it is ticked -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+
+      <!-- NOTE: logo = "La" + flower drawing + "Peace". Clicking it returns to the home page. -->
+      <a class="logo" href="../index.html">La<svg class="logo-flower" aria-hidden="true">
+          <use href="#flower" />
+        </svg>Peace</a>
+
+      <!-- NOTE: account, wishlist and bag icons. data-tip shows a small label on hover or keyboard focus;
+           aria-label gives screen readers the same name. -->
+      <div class="nav-icons">
+        <a href="account.html" class="tip" data-tip="Your account" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+          </svg>
+        </a>
+        <a href="wishlist.html" class="tip" data-tip="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+          </svg>
+        </a>
+        <!-- NOTE: on inner pages the bag opens its own page (bag.html) instead of the home page's drawer -->
+        <a href="bag.html" class="tip" data-tip="Your bag: 1 item" aria-label="Your bag, 1 item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l-1 13H6z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-count" aria-hidden="true">1</span>
+        </a>
+      </div>
+
+      <!-- NOTE: category links. Each opens the home page and jumps to that section (index.html#women and so
+           on). -->
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li class="nav-item">
+          <a href="../index.html#women">Collections</a>
+          <ul class="nav-sub">
+            <li><a href="../index.html#women">Women</a></li>
+            <li><a href="../index.html#men">Men</a></li>
+            <li><a href="../index.html#kids">Kids &amp; Baby</a></li>
+            <li><a href="../index.html#home">Home</a></li>
+            <li><a href="../index.html#gifts">Gifts</a></li>
+            <li><a href="../index.html#discover">Discover</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="our-story.html">The House</a>
+          <ul class="nav-sub">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="craftsmanship.html">Craftsmanship</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="contact.html">Client Services</a>
+          <ul class="nav-sub">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="shipping-returns.html" aria-current="page">Shipping &amp; Returns</a></li>
+            <li><a href="order-tracking.html">Order Tracking</a></li>
+            <li><a href="appointment.html">Book an Appointment</a></li>
+            <li><a href="bag.html">Your Bag</a></li>
+            <li><a href="account.html">Your Account</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="company-information.html">Legal</a>
+          <ul class="nav-sub">
+            <li><a href="company-information.html">Company Information</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="privacy.html">Privacy Notice</a></li>
+            <li><a href="privacy-request.html">Privacy Rights Request</a></li>
+            <li><a href="accessibility.html">Accessibility Statement</a></li>
+            <li><a href="privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#faq">Help &amp; FAQ</a></li>
+        <li><a href="../index.html#sale" class="nav-sale">Sale</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- NOTE: the main content of this page. id="main" is where the skip link lands. -->
+  <main id="main">
+    <!-- NOTE: title band at the top of the page. Its lines rise in one after another on load; style="--d:N"
+         sets each line's place in that order. The empty <i> cells in .trail make the cursor trail. -->
+    <section class="page-hero has-trail" aria-labelledby="page-title">
+      <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <!-- NOTE: breadcrumb (Home / Section / This page): shows where you are and gives a one-click way back.
+           aria-current="page" marks this page. -->
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../index.html">Home</a></li><li>Client services</li><li aria-current="page">Shipping &amp; Returns</li></ol></nav>
+      <p class="eyebrow">Client services</p>
+      <h1 id="page-title">Shipping &amp; Returns</h1>
+      <p>Complimentary shipping over $300 and free returns within 30 days. Here is exactly how it works.</p>
+      <!-- NOTE: the date this document last changed -->
+      <p class="updated">Last updated 24 November 2026</p>
+    </section>
+    <!-- NOTE: two-column document: contents list on the left, text on the right. "doc-legal" numbers the
+         sections 1, 2, 3 automatically with a CSS counter. -->
+    <div class="doc doc-legal container">
+      <!-- NOTE: contents list. It stays in view (sticky) beside the text on desktop, and each link jumps to
+           a section by its id. -->
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol><li><a href="#shipping">Shipping costs and times</a></li><li><a href="#processing">Order processing</a></li><li><a href="#tracking">Tracking your order</a></li><li><a href="#returns">Returns</a></li><li><a href="#refunds">Refunds</a></li><li><a href="#exchanges">Exchanges</a></li><li><a href="#exceptions">Items we cannot take back</a></li><li><a href="#faulty">Damaged or incorrect items</a></li><li><a href="#gifts">Returning a gift</a></li><li><a href="#contact">Need help?</a></li></ol>
+      </nav>
+      <!-- NOTE: the document text. Each <section id="..."> is the target of one contents link. -->
+      <article class="prose">
+          <!-- NOTE: gold-edged box for the one thing readers must not miss -->
+          <p class="callout"><strong>Class project.</strong> La Peace Media LLC is a fictional company created for a university HCI course. This document is a realistic example written for the project. It is not legal advice and creates no legal relationship.</p>
+        <section id="shipping" aria-labelledby="shipping-h">
+          <h2 id="shipping-h">Shipping costs and times</h2>
+          <!-- NOTE: <dl> = a list of label / value pairs (<dt> label, <dd> value), laid out like a two-
+               column table -->
+          <dl class="facts">
+            <div><dt>Standard, US</dt><dd>2 to 4 business days. $15, or complimentary on orders over $300.</dd></div>
+            <div><dt>Express, US</dt><dd>1 to 2 business days. $30.</dd></div>
+            <div><dt>International</dt><dd>5 to 10 business days. Cost, duties and taxes are shown in your bag before you pay.</dd></div>
+          </dl>
+          <p>The full cost of shipping is always shown in your bag before payment. There are no fees added later.</p>
+        </section>
+        <section id="processing" aria-labelledby="processing-h">
+          <h2 id="processing-h">Order processing</h2>
+          <p>Orders placed before 1pm Eastern Time on a business day leave our atelier the same day. Monogrammed pieces need two extra business days.</p>
+        </section>
+        <section id="tracking" aria-labelledby="tracking-h">
+          <h2 id="tracking-h">Tracking your order</h2>
+          <p>We email a tracking link as soon as your order ships. You can also check it at any time on <a href="order-tracking.html">Order Tracking</a> with your order number and email address.</p>
+        </section>
+        <section id="returns" aria-labelledby="returns-h">
+          <h2 id="returns-h">Returns</h2>
+          <p>You can return any unworn piece with its original tags within 30 days of delivery, free of charge.</p>
+          <ul><li>Start a return from your <a href="account.html">account</a>, or <a href="contact.html">contact client services</a> if you checked out as a guest.</li><li>We email you a prepaid label. Pack the piece in its original box or dust bag.</li><li>Drop it at any carrier location within 14 days of starting the return.</li></ul>
+        </section>
+        <section id="refunds" aria-labelledby="refunds-h">
+          <h2 id="refunds-h">Refunds</h2>
+          <p>Once your return arrives and is checked, we refund the original payment method within 5 business days. Your bank may take a further 3 to 5 business days to show it. Original shipping is refunded if the whole order is returned.</p>
+        </section>
+        <section id="exchanges" aria-labelledby="exchanges-h">
+          <h2 id="exchanges-h">Exchanges</h2>
+          <p>Need a different size? Start a return and choose “Exchange”. We hold the new size for you and ship it free as soon as your return is scanned by the carrier.</p>
+        </section>
+        <section id="exceptions" aria-labelledby="exceptions-h">
+          <h2 id="exceptions-h">Items we cannot take back</h2>
+          <ul><li>Monogrammed or made-to-measure pieces, unless they arrive faulty.</li><li>Pierced earrings, for hygiene reasons.</li><li>Pieces marked “Final sale” on the product page.</li></ul>
+        </section>
+        <section id="faulty" aria-labelledby="faulty-h">
+          <h2 id="faulty-h">Damaged or incorrect items</h2>
+          <p>If a piece arrives damaged or is not what you ordered, tell us within 14 days and we will replace it or refund it in full, including shipping. This does not affect your statutory rights.</p>
+        </section>
+        <section id="gifts" aria-labelledby="gifts-h">
+          <h2 id="gifts-h">Returning a gift</h2>
+          <p>Gift recipients can return pieces for an exchange or a gift card. The person who sent the gift will not be told.</p>
+        </section>
+        <section id="contact" aria-labelledby="contact-h">
+          <h2 id="contact-h">Need help?</h2>
+          <p>Our client advisers are here Monday to Saturday, 9am to 8pm Eastern Time, on <a href="tel:+18005550142">1-800-555-0142</a> or at <a href="mailto:clientservices@lapeace.example">clientservices@lapeace.example</a>.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- NOTE: footer, the same on every page -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <!-- NOTE: line, flower, line. The two empty <span>s become the lines in CSS. -->
+      <div class="footer-ornament" aria-hidden="true"><span></span><svg>
+          <use href="#flower" />
+        </svg><span></span></div>
+
+      <!-- NOTE: the brand quote, shown large; <cite> names who said it -->
+      <blockquote class="footer-quote">
+        <p>“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”</p>
+        <cite>— Aristotle</cite>
+      </blockquote>
+
+      <!-- NOTE: every link opens a real page. class="sweep" gives each one the moving gold underline. -->
+      <div class="footer-cols">
+        <div>
+          <p class="footer-logo">La Peace</p>
+          <p class="footer-blurb">Timeless fashion for men, women, children and the home. Designed slowly, made to last.
+          </p>
+        </div>
+        <div>
+          <h2>Client services</h2>
+          <ul>
+            <li><a class="sweep" href="contact.html">Contact Us</a></li>
+            <li><a class="sweep" href="shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a class="sweep" href="order-tracking.html">Order Tracking</a></li>
+            <li><a class="sweep" href="appointment.html">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>The house</h2>
+          <ul>
+            <li><a class="sweep" href="our-story.html">Our Story</a></li>
+            <li><a class="sweep" href="craftsmanship.html">Craftsmanship</a></li>
+            <li><a class="sweep" href="sustainability.html">Sustainability</a></li>
+            <li><a class="sweep" href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a class="sweep" href="company-information.html">Company Information</a></li>
+            <li><a class="sweep" href="terms.html">Terms of Use</a></li>
+            <li><a class="sweep" href="privacy.html">Privacy Notice</a></li>
+            <li><a class="sweep" href="privacy-request.html">Privacy Rights Request</a></li>
+            <li><a class="sweep" href="accessibility.html">Accessibility Statement</a></li>
+            <li><a class="sweep" href="privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NOTE: privacy link, copyright and a line saying the brand is fictional -->
+      <div class="footer-bottom">
+        <p><a href="privacy.html">Read the La Peace Privacy Notice</a> or <a href="contact.html">contact us</a></p>
+        <p>© Copyright 2026 La Peace Media LLC</p>
+        <p class="footer-demo">A class project. La Peace is a fictional brand; its policies are examples, not legal advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTE: Help button fixed to the bottom-right corner. popovertarget="help" opens the help panel below,
+       no JavaScript needed. -->
+  <button type="button" class="help-fab" popovertarget="help">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+      <circle cx="12" cy="17" r=".6" fill="currentColor" />
+    </svg>
+    Help
+  </button>
+
+  <!-- NOTE: help panel, a built-in HTML popover: hidden until opened, and Esc or a click outside closes it.
+       Quick answers first, then the FAQ and a person. -->
+  <div class="panel help-panel" id="help" popover role="dialog" aria-labelledby="help-title">
+    <div class="panel-head">
+      <h2 id="help-title">How can we help?</h2>
+      <button type="button" class="close" popovertarget="help" popovertargetaction="hide">
+        <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+      </button>
+    </div>
+    <!-- NOTE: three quick answers: <dt> is the topic, <dd> the answer -->
+    <dl class="quick-answers">
+      <div><dt>Shipping</dt><dd>Free over $300, otherwise $15. Arrives in 2 to 4 business days.</dd></div>
+      <div><dt>Returns</dt><dd>Free within 30 days, unworn with tags.</dd></div>
+      <div><dt>Sizing</dt><dd>Between sizes? Take the larger in tailoring, your usual in knitwear.</dd></div>
+      <div><dt>Contact</dt><dd>1-800-555-0142 · clientservices@lapeace.example</dd></div>
+    </dl>
+    <div class="panel-links">
+      <a class="btn btn-block" href="../index.html#faq">See all questions</a>
+      <a class="link-cta" href="contact.html">Talk to a client adviser</a>
+    </div>
+  </div>
+
+</body>
+
+</html>

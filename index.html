@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- NOTE: <head> holds info about the page. Nothing here shows up on screen. -->
+  <meta charset="UTF-8"> <!-- NOTE: lets the page show curly quotes, ©, é and similar characters correctly -->
+  <!-- NOTE: makes phones use their real screen width instead of zooming out to a desktop-sized page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Peace | Quiet Luxury Fashion</title> <!-- NOTE: the text on the browser tab -->
+  <!-- NOTE: the short summary Google shows under the link in search results -->
+  <meta name="description"
+    content="La Peace is a luxury fashion house offering timeless, old-money pieces for men, women, kids and the home.">
+  <!-- NOTE: "preconnect" opens a connection to Google Fonts early so the fonts load faster -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- NOTE: loads 2 fonts (R3): Cormorant Garamond (display headings & editorial serif) and Jost (clean body & UI text) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="icon" href="data:,"> <!-- NOTE: blank tab icon, which stops the browser asking for a missing favicon.ico -->
+  <link rel="stylesheet" href="css/style.css"> <!-- NOTE: connects this page to all the styling in style.css -->
+</head>
+
+<body>
+
+  <!-- Reusable flower mark (drawn once, used in hero, logo and footer) -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <symbol id="flower" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(72 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(144 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(216 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(288 50 42)" />
+      <circle pathLength="1" cx="50" cy="42" r="5" />
+      <path pathLength="1" d="M50 60 C50 72 48 84 46 97" />
+      <path pathLength="1" d="M49 73 C38 66 30 70 25 78 C36 81 44 79 49 73 Z" />
+      <path pathLength="1" d="M48 85 C58 79 68 81 73 87 C62 91 54 90 48 85 Z" />
+    </symbol>
+    <!-- NOTE: a thin "X" used by every Close button, drawn once like the flower -->
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+      stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+  </svg>
+
+  <!-- NOTE: hidden until a keyboard user presses Tab. Lets them jump past the menu (accessibility, POUR: Operable). -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Announcement bar =====
+       HCI: one calm, static message instead of three that rotate on a timer. Moving text is hard to
+       read and click (POUR: Perceivable/Operable), and fewer messages = fewer choices (Hick's Law).
+       It also states costs up front, so nothing appears for the first time at checkout (no hidden costs). -->
+  <div class="announce" role="region" aria-label="Shipping and returns">
+    <p>Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days
+      <a href="#faq">How it works</a></p>
+  </div>
+
+  <!-- ===== Navigation =====
+       NOTE: the header stays stuck to the top of the screen while you scroll (position: sticky in CSS).
+       HCI (Jakob's Law): logo in the centre, categories below, account / wishlist / bag on the right,
+       the layout shoppers already know from other fashion sites. -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <!-- ponytail: CSS-only menu toggle (checkbox hack)
+           NOTE: tapping the <label> (the ☰ icon) ticks or unticks the hidden checkbox, and the CSS
+           rule ".nav-toggle:checked ~ .nav-links" slides the menu open while it is ticked. -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+
+      <!-- NOTE: logo = "La" + flower drawing + "Peace". Clicking it goes back to the top (#top). -->
+      <a class="logo" href="#top">La<svg class="logo-flower" aria-hidden="true">
+          <use href="#flower" />
+        </svg>Peace</a>
+
+      <!-- HCI (Timely UX: tooltip): the icons have no visible words, so hovering or tabbing onto one
+           shows a small label (data-tip). Tooltips are "good for explaining icons" (Week 13).
+           aria-label gives screen readers the same name. Touch screens can't hover, so on phones we
+           rely on the icons being the standard ones people already recognise (Jakob's Law). -->
+      <div class="nav-icons">
+        <a href="pages/account.html" class="tip" data-tip="Your account" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+          </svg>
+        </a>
+        <a href="pages/wishlist.html" class="tip" data-tip="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+          </svg>
+        </a>
+        <!-- NOTE: popovertarget="bag" is plain HTML: clicking this button opens the element with
+             id="bag" (the checkout drawer further down). No JavaScript needed. -->
+        <button type="button" class="tip" popovertarget="bag" data-tip="Your bag: 1 item" aria-label="Your bag, 1 item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l-1 13H6z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-count" aria-hidden="true">1</span>
+        </button>
+      </div>
+
+      <!-- NOTE: navigation links covering all pages (R2, R3, R10). -->
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li class="nav-item">
+          <a href="#women">Collections</a>
+          <ul class="nav-sub">
+            <li><a href="#women">Women</a></li>
+            <li><a href="#men">Men</a></li>
+            <li><a href="#kids">Kids &amp; Baby</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gifts">Gifts</a></li>
+            <li><a href="#discover">Discover</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="pages/our-story.html">The House</a>
+          <ul class="nav-sub">
+            <li><a href="pages/our-story.html">Our Story</a></li>
+            <li><a href="pages/craftsmanship.html">Craftsmanship</a></li>
+            <li><a href="pages/sustainability.html">Sustainability</a></li>
+            <li><a href="pages/careers.html">Careers</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="pages/contact.html">Client Services</a>
+          <ul class="nav-sub">
+            <li><a href="pages/contact.html">Contact Us</a></li>
+            <li><a href="pages/shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a href="pages/order-tracking.html">Order Tracking</a></li>
+            <li><a href="pages/appointment.html">Book an Appointment</a></li>
+            <li><a href="pages/bag.html">Your Bag</a></li>
+            <li><a href="pages/account.html">Your Account</a></li>
+            <li><a href="pages/wishlist.html">Wishlist</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="pages/company-information.html">Legal</a>
+          <ul class="nav-sub">
+            <li><a href="pages/company-information.html">Company Information</a></li>
+            <li><a href="pages/terms.html">Terms of Use</a></li>
+            <li><a href="pages/privacy.html">Privacy Notice</a></li>
+            <li><a href="pages/privacy-request.html">Privacy Rights Request</a></li>
+            <li><a href="pages/accessibility.html">Accessibility Statement</a></li>
+            <li><a href="pages/privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </li>
+        <li><a href="#faq">Help &amp; FAQ</a></li>
+        <li><a href="#sale" class="nav-sale">Sale</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== Hero =====
+         HCI (Affordance + Fitts's Law): the two main choices are now real buttons, big enough to
+         hit easily (at least 48px tall), instead of small underlined words. One solid (primary)
+         and one outlined (secondary) so the eye knows which is the main path. -->
+    <section class="hero has-trail" id="top" aria-label="La Peace">
+      <!-- NOTE: cursor trail cells (see "CURSOR TRAIL" in style.css). Empty <i> tags, decorative only. -->
+      <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-inner">
+        <div class="rule" aria-hidden="true"></div> <!-- NOTE: thin gold line that sweeps open -->
+        <!-- NOTE: each letter is its own <span> so they can rise in one after another.
+             aria-hidden on the letters + aria-label on the <h1> makes screen readers say "La Peace"
+             once instead of spelling it out "L, A, P, E...". -->
+        <h1 class="hero-title" aria-label="La Peace">
+          <span aria-hidden="true">L</span><span aria-hidden="true">A</span>
+          <svg class="hero-flower" aria-hidden="true">
+            <use href="#flower" />
+          </svg>
+          <span aria-hidden="true">P</span><span aria-hidden="true">E</span><span
+            aria-hidden="true">A</span><span aria-hidden="true">C</span><span
+            aria-hidden="true">E</span>
+        </h1>
+        <div class="rule" aria-hidden="true"></div>
+
+        <p class="tagline">A house of quiet luxury. Timeless, unhurried pieces for those who dress with intention:
+          old-money tailoring, heirloom fabrics and the kind of elegance that never needs to announce itself.</p>
+        <p class="hero-links">
+          <a class="btn btn-light" href="#women">Shop Women</a>
+          <a class="btn btn-ghost-light" href="#men">Shop Men</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Women / Men =====
+         NOTE: two big pictures side by side (stacked on phones). The whole tile is one link, so
+         the click target is the entire picture (Fitts's Law: bigger target = easier to hit).
+         role="img" + aria-label act like the alt text on an <img> (POUR: Perceivable).
+         NEW NOTE: each caption gets one italic line (tile-sub) so the picture says what is behind it. -->
+    <section class="duo" aria-label="Women and men">
+      <article class="tile" id="women">
+        <a href="#women">
+          <div class="media">
+            <img src="images/women.jpg" alt="Illustration of a woman in a blue halter gown and long white gloves, seated on a red velvet sofa">
+            <span class="mono" aria-hidden="true">LP</span></div>
+          <div class="tile-caption">
+            <h2>The Ladies’ Atelier</h2>
+            <p class="tile-sub">Silk and cashmere, cut to drape</p>
+            <span class="link-cta">Shop Women</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="tile" id="men">
+        <a href="#men">
+          <div class="media">
+            <img src="images/men.png" alt="Illustration of a man in a navy suit lounging on a red velvet sofa">
+            <span class="mono" aria-hidden="true">LP</span></div>
+          <div class="tile-caption">
+            <h2>The Gentleman’s Wardrobe</h2>
+            <p class="tile-sub">Navy tailoring, repaired for life</p>
+            <span class="link-cta">Shop Men</span>
+          </div>
+        </a>
+      </article>
+    </section>
+
+    <!-- ===== Brand statement =====
+         NOTE: a centred heading, one line of copy and a link on a slightly darker cream band.
+         It has its own cursor trail (the .trail cells), like the hero and the sale band. -->
+    <section class="statement has-trail" id="discover" aria-labelledby="discover-title">
+      <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="discover-title">Navy wool, cream linen, nothing loud</h2>
+      <p>Cashmere in cream and camel, navy tailoring cut close, and silk that drapes like water. Clothes meant to be
+        handed down.</p>
+      <a class="link-cta" href="#women">Discover the Collection</a>
+    </section>
+
+    <!-- ===== Gifts rail =====
+         HCI (Microsuasion: badges + social cue): a small, honest label on a card helps people
+         decide faster. "Most gifted" is social proof; "Under $100" is a plain fact that helps a
+         budget. No fake "Only 2 left!" or countdowns (those are dark patterns: fake urgency).
+
+         NEW NOTE (price filter): four radio buttons choose a budget. CSS watches which one is ticked
+         (.gifts:has(#gf-hi:checked)) and hides the cards outside that band. This is the page asking
+         "what is your budget?" like a personal shopper would (personalisation) and it cuts the number
+         of choices on screen (Hick's Law). It needs no JavaScript.
+
+         NEW NOTE (cards): each card is now a button that opens that product's quick view, a built-in HTML
+         popover placed further down the page (see "Quick views" below). -->
+    <section class="gifts" id="gifts" aria-labelledby="gift-title">
+      <header class="rail-head container">
+        <h2 id="gift-title">The Gift Edit</h2>
+        <p class="section-sub">Small things, chosen to be kept</p>
+        <fieldset class="gift-filter">
+          <legend class="vh">Show gifts by budget</legend>
+          <div class="pills">
+            <input class="vh" type="radio" name="gf" id="gf-all" checked><label for="gf-all">All gifts</label>
+            <input class="vh" type="radio" name="gf" id="gf-u100"><label for="gf-u100">Under $100</label>
+            <input class="vh" type="radio" name="gf" id="gf-mid"><label for="gf-mid">$100 to $250</label>
+            <input class="vh" type="radio" name="gf" id="gf-hi"><label for="gf-hi">Over $250</label>
+          </div>
+        </fieldset>
+      </header>
+      <!-- NOTE: the carousel is a list that scrolls sideways (swipe on phone, arrows or trackpad on
+           desktop). Each product has two pictures: --img (normal) and --img2 (shown on hover). -->
+      <ul class="carousel" id="gift-rail" aria-label="Gift products">
+        <li class="product" data-name="The Heritage Silk Scarf" data-band="mid">
+          <button type="button" class="product-open" popovertarget="qv-1" aria-haspopup="dialog"
+            aria-label="Quick view: The Heritage Silk Scarf, $240">
+            <span class="badge">Most gifted</span>
+            <span class="media"><img src="images/gift-1.jpg" alt="Heritage silk scarf in navy and gold"><span class="mono" aria-hidden="true">LP</span><span class="qv-hint" aria-hidden="true">Quick view</span></span>
+            <span class="pname">The Heritage Silk Scarf</span>
+            <span class="price">$240</span>
+          </button>
+        </li>
+        <li class="product" data-name="Monogram Leather Card Case" data-band="mid">
+          <button type="button" class="product-open" popovertarget="qv-2" aria-haspopup="dialog"
+            aria-label="Quick view: Monogram Leather Card Case, $180">
+            <span class="media"><img src="images/gift-2.jpg" alt="Monogrammed leather card case"><span class="mono" aria-hidden="true">LP</span><span class="qv-hint" aria-hidden="true">Quick view</span></span>
+            <span class="pname">Monogram Leather Card Case</span>
+            <span class="price">$180</span>
+          </button>
+        </li>
+        <li class="product" data-name="Cashmere Travel Wrap" data-band="hi">
+          <button type="button" class="product-open" popovertarget="qv-3" aria-haspopup="dialog"
+            aria-label="Quick view: Cashmere Travel Wrap, $420">
+            <span class="media"><img src="images/gift-3.jpg" alt="Cashmere travel wrap in oatmeal"><span class="mono" aria-hidden="true">LP</span><span class="qv-hint" aria-hidden="true">Quick view</span></span>
+            <span class="pname">Cashmere Travel Wrap</span>
+            <span class="price">$420</span>
+          </button>
+        </li>
+        <li class="product" data-name="Gilded Signet Ring" data-band="hi">
+          <button type="button" class="product-open" popovertarget="qv-4" aria-haspopup="dialog"
+            aria-label="Quick view: Gilded Signet Ring, $310">
+            <span class="media"><img src="images/gift-4.jpg" alt="Gold signet ring"><span class="mono" aria-hidden="true">LP</span><span class="qv-hint" aria-hidden="true">Quick view</span></span>
+            <span class="pname">Gilded Signet Ring</span>
+            <span class="price">$310</span>
+          </button>
+        </li>
+        <li class="product" data-name="Riviera Linen Robe" data-band="hi">
+          <button type="button" class="product-open" popovertarget="qv-5" aria-haspopup="dialog"
+            aria-label="Quick view: Riviera Linen Robe, $260">
+            <span class="media"><img src="images/gift-5.jpg" alt="Linen robe in ivory"><span class="mono" aria-hidden="true">LP</span><span class="qv-hint" aria-hidden="true">Quick view</span></span>
+            <span class="pname">Riviera Linen Robe</span>
+            <span class="price">$260</span>
+          </button>
+        </li>
+        <li class="product" data-name="Maison Candle, Fig and Cedar" data-band="u100">
+          <button type="button" class="product-open" popovertarget="qv-6" aria-haspopup="dialog"
+            aria-label="Quick view: Maison Candle, Fig and Cedar, $95">
+            <span class="badge">Under $100</span>
+            <span class="media"><img src="images/gift-6.jpg" alt="Scented candle in a navy glass vessel"><span class="mono" aria-hidden="true">LP</span><span class="qv-hint" aria-hidden="true">Quick view</span></span>
+            <span class="pname">Maison Candle, Fig &amp; Cedar</span>
+            <span class="price">$95</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Kids (full-bleed) =====
+         NOTE: one very wide picture that runs edge to edge. Like the Women / Men tiles, the whole
+         picture plus its caption is one big link.
+         The picture is now a looping video. What each attribute does:
+           autoplay     starts by itself when the page loads
+           loop         jumps back to the start when it ends, forever
+           muted        required: browsers block autoplay for any video that can make sound
+           playsinline  keeps it on the page on iPhones instead of opening full screen
+           poster       the still picture shown until the first frame arrives
+         There is no sound track in this web copy, and no controls, so it behaves like a moving photo.
+         aria-hidden hides the video from screen readers; the aria-label on the box describes it. -->
+    <section class="tile tile-wide" id="kids" aria-labelledby="kids-title">
+      <a href="#kids">
+        <div class="media media-video" role="img"
+          aria-label="Kids and baby collection: a looping hand-drawn animation">
+          <video autoplay loop muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
+            poster="images/little-heirs-poster.jpg" aria-hidden="true" tabindex="-1">
+            <source src="media/little-heirs.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="tile-caption">
+          <h2 id="kids-title">Little Heirs</h2>
+          <p class="tile-sub">Heirloom pieces, made to be handed down</p>
+          <span class="link-cta">Shop Kids &amp; Baby</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- ===== Home / Maison =====
+         NOTE: picture on the left, heading + text + button on the right (stacked on phones).
+         The picture slowly drifts as you scroll (parallax, see MOTION SYSTEM in style.css). -->
+    <section class="maison container" id="home" aria-labelledby="home-title">
+      <div class="media maison-media"><img src="images/home.jpg" alt="La Peace home collection: linen bedding and a marble side table"><span class="mono" aria-hidden="true">LP</span></div>
+      <div class="maison-copy">
+        <h2 id="home-title">La Peace Maison</h2>
+        <p>Our philosophy, brought indoors. Washed linen, hand-thrown ceramics, brass that softens with age. Each piece
+          is chosen to make a house feel like it has always been loved.</p>
+        <a class="btn" href="#home">Explore the Home Collection</a>
+      </div>
+    </section>
+
+    <!-- ===== The La Peace promise (NEW) =====
+         Research finding: luxury is judged by service as much as by product, so the house's promises
+         are shown on the page instead of hiding in the footer. Every line repeats something the site
+         already states elsewhere (repairs on the Craftsmanship page, gift wrap in the FAQ, returns in the FAQ, appointments), so nothing here is new policy.
+         Each promise is a whole-card link (Fitts's Law) that lifts slightly on hover. -->
+    <section class="promise container" aria-labelledby="promise-title">
+      <h2 id="promise-title" class="vh">The La Peace promise</h2>
+      <ul class="promise-grid">
+        <li>
+          <a href="pages/craftsmanship.html">
+            <h3>Repaired for life</h3>
+            <p>Free repairs on tailoring and knitwear, for as long as you own them.</p>
+            <span class="link-cta">Our craft</span>
+          </a>
+        </li>
+        <li>
+          <a href="#faq">
+            <h3>Wrapped, always free</h3>
+            <p>Gift wrapping is yours to tick in the bag. It is never added unless you choose it.</p>
+            <span class="link-cta">How it works</span>
+          </a>
+        </li>
+        <li>
+          <a href="pages/shipping-returns.html">
+            <h3>Returns without fuss</h3>
+            <p>Thirty days, unworn with tags, and we email the prepaid label.</p>
+            <span class="link-cta">Return policy</span>
+          </a>
+        </li>
+        <li>
+          <a href="pages/appointment.html">
+            <h3>Seen by appointment</h3>
+            <p>An hour with a client adviser, in the boutique or by video call.</p>
+            <span class="link-cta">Book a visit</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Sale + sign-up =====
+         HCI (Fogg Behavior Model + Reduction): Motivation = 30% off. Ability = ONE field and one big
+         button (reduction: fewer fields, more people finish). Prompt = the button itself.
+         Inline message (Timely UX): the hint sits right under the field, and if the email is
+         wrong a specific fix appears beside it ("Enter an email like..."), not just "Error".
+         Ethics: no pre-ticked boxes, no "No thanks, I hate saving" shaming, and leaving is one click.
+         NOTE: the input has no name="", so nothing is actually sent anywhere. Submitting jumps to
+         #signup-done, and the CSS :target rule shows the thank-you message. -->
+    <section class="sale has-trail" id="sale" aria-labelledby="sale-title">
+      <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="sale-title">30% off your first order</h2>
+      <p>On select sale styles. Join our monthly letter and your code arrives straight away.</p>
+
+      <form class="signup" action="#signup-done">
+        <label class="field-label" for="signup-email">Email address</label>
+        <div class="signup-row">
+          <input class="input" id="signup-email" type="email" required autocomplete="email"
+            placeholder="name@example.com" aria-describedby="signup-hint">
+          <button class="btn" type="submit">Send my code</button>
+        </div>
+        <p class="field-error">Enter an email like name@example.com</p>
+        <p class="field-hint" id="signup-hint">One letter a month. Unsubscribe in one click.</p>
+      </form>
+      <!-- HCI (Social cue: praise): a warm thank-you after the action makes it feel good -->
+      <p class="signup-done" id="signup-done" role="status">Welcome to La Peace. Your 30% code is on its way to your
+        inbox.</p>
+    </section>
+
+    <!-- ===== FAQ (Reactive support: the "help center" rung of the help ladder) =====
+         NOTE: <details> + <summary> is a built-in HTML open/close box. name="faq" makes them an
+         accordion: opening one closes the others, so only one answer shows at a time (less
+         cognitive load). Find-in-page (Ctrl+F) also opens the matching answer in Chrome/Edge. -->
+    <section class="faq container" id="faq" aria-labelledby="faq-title">
+      <div class="faq-head">
+        <h2 id="faq-title">Questions, answered</h2>
+        <p class="section-sub">Can’t find yours? Our client advisers reply within one business day.</p>
+        <a class="link-cta" href="pages/contact.html">Contact client services</a>
+        <p class="faq-contact">Call <a href="tel:+18005550142">1-800-555-0142</a> or email <a href="mailto:clientservices@lapeace.example">clientservices@lapeace.example</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details name="faq" open>
+          <summary>How much is shipping, and how long does it take?</summary>
+          <p>Shipping is complimentary on orders over $300 and $15 below that. Orders arrive in 2 to 4 business days.
+            You always see the shipping cost in your bag before you pay.</p>
+        </details>
+        <details name="faq">
+          <summary>How do returns work?</summary>
+          <p>Return any unworn piece with its tags within 30 days, free of charge. Start a return from your account
+            and we email you a prepaid label.</p>
+        </details>
+        <details name="faq">
+          <summary>I’m between two sizes. Which should I choose?</summary>
+          <p>Our tailoring is cut close, so take the larger size. Knitwear and robes are relaxed, so take your usual
+            size.</p>
+        </details>
+        <details name="faq">
+          <summary>Can you gift wrap my order?</summary>
+          <p>Yes, for free. Tick “Add gift wrapping” in your bag. It is never added unless you choose it.</p>
+        </details>
+        <details name="faq">
+          <summary>How do I unsubscribe from the letter?</summary>
+          <p>Every letter has an “Unsubscribe” link at the bottom. One click and you are off the list, no questions
+            asked.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Quick views (NEW) =====
+       Research finding: quick view is standard on luxury sites, because a shopper can look closer
+       without leaving the page and losing their place.
+       NOTE: each one is a <div popover>, the same built-in HTML feature as the Help panel and the bag.
+       The card button above carries popovertarget="qv-1" and so on. Esc, the Close button or a click on the
+       dark backdrop all close it, and focus returns to the card. The two small pictures are radio
+       buttons, so they work with a mouse, a finger and the keyboard. "Add to bag" opens the bag drawer.
+       The product copy below is placeholder text written for this class project. Edit it freely. -->
+  <div class="panel qv" id="qv-1" popover role="dialog" aria-labelledby="qv-1-title">
+    <div class="qv-body">
+      <div class="qv-gallery">
+        <div class="media qv-main"><img src="images/gift-1.jpg" alt="Heritage silk scarf in navy and gold"><span class="mono" aria-hidden="true">LP</span></div>
+      </div>
+      <div class="qv-info">
+        <button type="button" class="close" popovertarget="qv-1" popovertargetaction="hide">
+          <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+        </button>
+        <p class="eyebrow">The Gift Edit</p>
+        <h2 id="qv-1-title">The Heritage Silk Scarf</h2>
+        <p class="price qv-price">$240</p>
+        <p class="qv-lede">Printed by hand in Como on heavy silk twill, in navy and gold.</p>
+        <button type="button" class="btn btn-block" popovertarget="bag">Add to bag</button>
+        <p class="qv-service">Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days</p>
+        <div class="faq-list">
+          <details open>
+            <summary>Details</summary>
+            <ul class="qv-list"><li>100% silk twill</li><li>90 × 90 cm</li><li>Hand-rolled edges</li></ul>
+          </details>
+          <details>
+            <summary>Care</summary>
+            <p>Dry clean only. Store folded in the tissue it arrives in.</p>
+          </details>
+          <details>
+            <summary>Delivery and returns</summary>
+            <p>Shipping is $15, or complimentary over $300, and arrives in 2 to 4 business days. Returns are free within 30 days, unworn with tags.</p>
+          </details>
+        </div>
+        <a class="link-cta" href="pages/appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel qv" id="qv-2" popover role="dialog" aria-labelledby="qv-2-title">
+    <div class="qv-body">
+      <div class="qv-gallery">
+        <div class="media qv-main"><img src="images/gift-2.jpg" alt="Monogrammed leather card case"><span class="mono" aria-hidden="true">LP</span></div>
+      </div>
+      <div class="qv-info">
+        <button type="button" class="close" popovertarget="qv-2" popovertargetaction="hide">
+          <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+        </button>
+        <p class="eyebrow">The Gift Edit</p>
+        <h2 id="qv-2-title">Monogram Leather Card Case</h2>
+        <p class="price qv-price">$180</p>
+        <p class="qv-lede">Full-grain leather that softens and darkens with use, finished with your initials.</p>
+      <div class="field">
+        <label class="field-label" for="qv-2-mono">Monogram <span class="muted">(optional, up to 3 letters)</span></label>
+        <input class="input" id="qv-2-mono" maxlength="3" autocomplete="off">
+      </div>
+        <button type="button" class="btn btn-block" popovertarget="bag">Add to bag</button>
+        <p class="qv-service">Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days</p>
+        <div class="faq-list">
+          <details open>
+            <summary>Details</summary>
+            <ul class="qv-list"><li>Full-grain calf leather</li><li>Six card slots and a pocket for folded notes</li><li>Monogram in gold foil</li></ul>
+          </details>
+          <details>
+            <summary>Care</summary>
+            <p>Wipe with a soft dry cloth. Keep away from water and heat.</p>
+          </details>
+          <details>
+            <summary>Delivery and returns</summary>
+            <p>Shipping is $15, or complimentary over $300, and arrives in 2 to 4 business days. Returns are free within 30 days, unworn with tags.</p>
+          </details>
+        </div>
+        <a class="link-cta" href="pages/appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel qv" id="qv-3" popover role="dialog" aria-labelledby="qv-3-title">
+    <div class="qv-body">
+      <div class="qv-gallery">
+        <div class="media qv-main"><img src="images/gift-3.jpg" alt="Cashmere travel wrap in oatmeal"><span class="mono" aria-hidden="true">LP</span></div>
+      </div>
+      <div class="qv-info">
+        <button type="button" class="close" popovertarget="qv-3" popovertargetaction="hide">
+          <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+        </button>
+        <p class="eyebrow">The Gift Edit</p>
+        <h2 id="qv-3-title">Cashmere Travel Wrap</h2>
+        <p class="price qv-price">$420</p>
+        <p class="qv-lede">Pure cashmere in oatmeal, generous enough to be a scarf, a shawl or a blanket on a long flight.</p>
+        <button type="button" class="btn btn-block" popovertarget="bag">Add to bag</button>
+        <p class="qv-service">Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days</p>
+        <div class="faq-list">
+          <details open>
+            <summary>Details</summary>
+            <ul class="qv-list"><li>100% cashmere</li><li>200 × 70 cm</li><li>Hand-knotted fringe</li></ul>
+          </details>
+          <details>
+            <summary>Care</summary>
+            <p>Hand wash cool or dry clean. Dry flat.</p>
+          </details>
+          <details>
+            <summary>Delivery and returns</summary>
+            <p>Shipping is $15, or complimentary over $300, and arrives in 2 to 4 business days. Returns are free within 30 days, unworn with tags.</p>
+          </details>
+        </div>
+        <a class="link-cta" href="pages/appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel qv" id="qv-4" popover role="dialog" aria-labelledby="qv-4-title">
+    <div class="qv-body">
+      <div class="qv-gallery">
+        <div class="media qv-main"><img src="images/gift-4.jpg" alt="Gold signet ring"><span class="mono" aria-hidden="true">LP</span></div>
+      </div>
+      <div class="qv-info">
+        <button type="button" class="close" popovertarget="qv-4" popovertargetaction="hide">
+          <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+        </button>
+        <p class="eyebrow">The Gift Edit</p>
+        <h2 id="qv-4-title">Gilded Signet Ring</h2>
+        <p class="price qv-price">$310</p>
+        <p class="qv-lede">A classic flat-faced signet in gilded sterling silver, made to be worn every day and passed on.</p>
+      <fieldset>
+        <legend>Ring size (US)</legend>
+        <div class="pills"><input class="vh" type="radio" name="qv-4-size" id="qv-4-s6"><label for="qv-4-s6">6</label><input class="vh" type="radio" name="qv-4-size" id="qv-4-s7"><label for="qv-4-s7">7</label><input class="vh" type="radio" name="qv-4-size" id="qv-4-s8"><label for="qv-4-s8">8</label><input class="vh" type="radio" name="qv-4-size" id="qv-4-s9"><label for="qv-4-s9">9</label></div>
+      </fieldset>
+        <button type="button" class="btn btn-block" popovertarget="bag">Add to bag</button>
+        <p class="qv-service">Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days</p>
+        <div class="faq-list">
+          <details open>
+            <summary>Details</summary>
+            <ul class="qv-list"><li>Sterling silver with a gold finish</li><li>Flat oval face, 12 mm</li></ul>
+          </details>
+          <details>
+            <summary>Care</summary>
+            <p>Remove for swimming. Polish gently with a soft cloth.</p>
+          </details>
+          <details>
+            <summary>Delivery and returns</summary>
+            <p>Shipping is $15, or complimentary over $300, and arrives in 2 to 4 business days. Returns are free within 30 days, unworn with tags.</p>
+          </details>
+        </div>
+        <a class="link-cta" href="pages/appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel qv" id="qv-5" popover role="dialog" aria-labelledby="qv-5-title">
+    <div class="qv-body">
+      <div class="qv-gallery">
+        <div class="media qv-main"><img src="images/gift-5.jpg" alt="Linen robe in ivory"><span class="mono" aria-hidden="true">LP</span></div>
+      </div>
+      <div class="qv-info">
+        <button type="button" class="close" popovertarget="qv-5" popovertargetaction="hide">
+          <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+        </button>
+        <p class="eyebrow">The Gift Edit</p>
+        <h2 id="qv-5-title">Riviera Linen Robe</h2>
+        <p class="price qv-price">$260</p>
+        <p class="qv-lede">Washed linen in ivory, cut generously and softer with every wash. Relaxed fit: take your usual size.</p>
+      <fieldset>
+        <legend>Size</legend>
+        <div class="pills"><input class="vh" type="radio" name="qv-5-size" id="qv-5-sS"><label for="qv-5-sS">S</label><input class="vh" type="radio" name="qv-5-size" id="qv-5-sM"><label for="qv-5-sM">M</label><input class="vh" type="radio" name="qv-5-size" id="qv-5-sL"><label for="qv-5-sL">L</label><input class="vh" type="radio" name="qv-5-size" id="qv-5-sXL"><label for="qv-5-sXL">XL</label></div>
+      </fieldset>
+        <button type="button" class="btn btn-block" popovertarget="bag">Add to bag</button>
+        <p class="qv-service">Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days</p>
+        <div class="faq-list">
+          <details open>
+            <summary>Details</summary>
+            <ul class="qv-list"><li>100% washed linen</li><li>Mid-calf length</li><li>Deep pockets and a self belt</li></ul>
+          </details>
+          <details>
+            <summary>Care</summary>
+            <p>Machine wash cool, line dry. Creases are part of its charm.</p>
+          </details>
+          <details>
+            <summary>Delivery and returns</summary>
+            <p>Shipping is $15, or complimentary over $300, and arrives in 2 to 4 business days. Returns are free within 30 days, unworn with tags.</p>
+          </details>
+        </div>
+        <a class="link-cta" href="pages/appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel qv" id="qv-6" popover role="dialog" aria-labelledby="qv-6-title">
+    <div class="qv-body">
+      <div class="qv-gallery">
+        <div class="media qv-main"><img src="images/gift-6.jpg" alt="Scented candle in a navy glass vessel"><span class="mono" aria-hidden="true">LP</span></div>
+      </div>
+      <div class="qv-info">
+        <button type="button" class="close" popovertarget="qv-6" popovertargetaction="hide">
+          <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+        </button>
+        <p class="eyebrow">The Gift Edit</p>
+        <h2 id="qv-6-title">Maison Candle, Fig &amp; Cedar</h2>
+        <p class="price qv-price">$95</p>
+        <p class="qv-lede">Fig leaf and cedarwood, hand-poured into navy glass you will want to keep.</p>
+        <button type="button" class="btn btn-block" popovertarget="bag">Add to bag</button>
+        <p class="qv-service">Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days</p>
+        <div class="faq-list">
+          <details open>
+            <summary>Details</summary>
+            <ul class="qv-list"><li>Natural wax blend, cotton wick</li><li>220 g, about 45 hours</li><li>Navy glass vessel with a brass lid</li></ul>
+          </details>
+          <details>
+            <summary>Care</summary>
+            <p>Trim the wick to 5 mm before each burn. Never leave a flame unattended.</p>
+          </details>
+          <details>
+            <summary>Delivery and returns</summary>
+            <p>Shipping is $15, or complimentary over $300, and arrives in 2 to 4 business days. Returns are free within 30 days, unworn with tags.</p>
+          </details>
+        </div>
+        <a class="link-cta" href="pages/appointment.html">Book an appointment</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Footer =====
+       NOTE: navy footer, the same on every page: ornament, quote, four link columns, copyright. -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <!-- NOTE: line, flower, line. The two empty <span>s become the lines in CSS. -->
+      <div class="footer-ornament" aria-hidden="true"><span></span><svg>
+          <use href="#flower" />
+        </svg><span></span></div>
+
+      <!-- NOTE: the brand quote, shown large; <cite> names who said it -->
+      <blockquote class="footer-quote">
+        <p>“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”</p>
+        <cite>— Aristotle</cite>
+      </blockquote>
+
+      <!-- NOTE: every link opens a real page. class="sweep" gives each one the moving gold underline. -->
+      <div class="footer-cols">
+        <div>
+          <p class="footer-logo">La Peace</p>
+          <p class="footer-blurb">Timeless fashion for men, women, children and the home. Designed slowly, made to last.
+          </p>
+        </div>
+        <div>
+          <h2>Client services</h2>
+          <ul>
+            <li><a class="sweep" href="pages/contact.html">Contact Us</a></li>
+            <li><a class="sweep" href="pages/shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a class="sweep" href="pages/order-tracking.html">Order Tracking</a></li>
+            <li><a class="sweep" href="pages/appointment.html">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>The house</h2>
+          <ul>
+            <li><a class="sweep" href="pages/our-story.html">Our Story</a></li>
+            <li><a class="sweep" href="pages/craftsmanship.html">Craftsmanship</a></li>
+            <li><a class="sweep" href="pages/sustainability.html">Sustainability</a></li>
+            <li><a class="sweep" href="pages/careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a class="sweep" href="pages/company-information.html">Company Information</a></li>
+            <li><a class="sweep" href="pages/terms.html">Terms of Use</a></li>
+            <li><a class="sweep" href="pages/privacy.html">Privacy Notice</a></li>
+            <li><a class="sweep" href="pages/privacy-request.html">Privacy Rights Request</a></li>
+            <li><a class="sweep" href="pages/accessibility.html">Accessibility Statement</a></li>
+            <li><a class="sweep" href="pages/privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NOTE: privacy link, copyright and a line saying the brand is fictional -->
+      <div class="footer-bottom">
+        <p><a href="pages/privacy.html">Read the La Peace Privacy Notice</a> or <a href="pages/contact.html">contact us</a></p>
+        <p>© Copyright 2026 La Peace Media LLC</p>
+        <p class="footer-demo">A class project. La Peace is a fictional brand; its policies are examples, not legal advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Help button + contextual help panel (Proactive support / Timely UX) =====
+       HCI: help that sits on every screen, one tap away, so nobody has to leave the page to find
+       a manual. It covers the "help ladder" from Week 13: quick answers right here (contextual
+       panel), the full FAQ (help center), then a person (live support).
+       NOTE: "popover" is built into HTML. The button with popovertarget="help" opens it; clicking
+       outside it or pressing Esc closes it (users can always dismiss help). -->
+  <button type="button" class="help-fab" popovertarget="help">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+      <circle cx="12" cy="17" r=".6" fill="currentColor" />
+    </svg>
+    Help
+  </button>
+
+  <div class="panel help-panel" id="help" popover role="dialog" aria-labelledby="help-title">
+    <div class="panel-head">
+      <h2 id="help-title">How can we help?</h2>
+      <button type="button" class="close" popovertarget="help" popovertargetaction="hide">
+        <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+      </button>
+    </div>
+    <!-- NOTE: three quick answers: <dt> is the topic, <dd> the answer -->
+    <dl class="quick-answers">
+      <div><dt>Shipping</dt><dd>Free over $300, otherwise $15. Arrives in 2 to 4 business days.</dd></div>
+      <div><dt>Returns</dt><dd>Free within 30 days, unworn with tags.</dd></div>
+      <div><dt>Sizing</dt><dd>Between sizes? Take the larger in tailoring, your usual in knitwear.</dd></div>
+      <div><dt>Contact</dt><dd>1-800-555-0142 · clientservices@lapeace.example</dd></div>
+    </dl>
+    <div class="panel-links">
+      <a class="btn btn-block" href="#faq">See all questions</a>
+      <a class="link-cta" href="pages/contact.html">Talk to a client adviser</a>
+    </div>
+  </div>
+
+  <!-- ===== Bag drawer: a checkout "tunnel" (Captology: Tunneling + Reduction) =====
+       HCI: checkout is broken into 4 small steps on ONE path (Bag → Address → Payment → Done), with
+       a progress bar so you always know where you are (visibility of system status).
+       Every step has Back and Close (user control and freedom: never feel trapped).
+       The total, including shipping, is shown from step 1 (no hidden costs).
+       Fields use autocomplete="..." so the browser can fill them in for you (Reduction: autofill).
+       NOTE: how the steps work without JavaScript: each step is a <section> with an id. The
+       "Continue" links point to the next id (href="#bag-address"). CSS shows only the step that
+       matches the address bar (:target). When no step is targeted yet, step 1 shows. -->
+  <div class="panel bag" id="bag" popover role="dialog" aria-labelledby="bag-title">
+    <div class="panel-head">
+      <h2 id="bag-title">Your bag</h2>
+      <button type="button" class="close" popovertarget="bag" popovertargetaction="hide">
+        <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+      </button>
+    </div>
+
+    <!-- NOTE: step names 1 to 4. CSS numbers the circles and highlights the steps you have reached. -->
+    <ol class="steps" aria-label="Checkout steps">
+      <li>Bag</li>
+      <li>Address</li>
+      <li>Payment</li>
+      <li>Done</li>
+    </ol>
+    <!-- NOTE: progress bar; its width grows with the current step (--step in CSS) -->
+    <div class="steps-bar" aria-hidden="true"><span></span></div>
+
+    <!-- Step 1: Bag -->
+    <section class="step" id="bag-cart" aria-label="Step 1 of 4: Bag">
+      <!-- NOTE: the item in the bag: picture, name and details, price -->
+      <div class="bag-item">
+        <div class="media"><img src="images/gift-1.jpg" alt="Heritage silk scarf in navy and gold"><span class="mono" aria-hidden="true">LP</span></div>
+        <div>
+          <p class="bag-item-name">The Heritage Silk Scarf</p>
+          <p class="bag-item-meta">Navy and gold · Qty 1</p>
+        </div>
+        <p class="price">$240</p>
+      </div>
+
+      <!-- HCI (Microsuasion: progress bar): shows how close you are to free shipping, a real
+           benefit, stated honestly. <progress> is the built-in HTML progress bar. -->
+      <div class="ship-meter">
+        <p><label for="ship-progress">Add <strong>$60</strong> more for complimentary shipping</label></p>
+        <progress id="ship-progress" value="240" max="300">80%</progress>
+      </div>
+
+      <!-- Ethics: an optional extra starts UNticked (no pre-ticked boxes) -->
+      <label class="check"><input type="checkbox"> <span>Add gift wrapping <span class="muted">(free)</span></span></label>
+
+      <!-- NEW NOTE: an optional gift message tucked into a <details> box, so it costs nothing for people
+           who do not want it (Reduction) but is one tap away for people who do. Closed by default. -->
+      <details class="gift-note">
+        <summary>Add a gift message <span class="muted">(optional)</span></summary>
+        <textarea class="input" id="co-note" maxlength="200" aria-label="Gift message"
+          aria-describedby="co-note-hint" placeholder="Your message, included on a card with the gift"></textarea>
+        <p class="field-hint" id="co-note-hint">Up to 200 characters.</p>
+      </details>
+
+      <!-- NOTE: every step has a quiet Back / Keep shopping and a solid Continue, so you can always go back -->
+      <div class="step-actions">
+        <button type="button" class="btn-text" popovertarget="bag" popovertargetaction="hide">Keep shopping</button>
+        <a class="btn" href="#bag-address">Continue to address</a>
+      </div>
+    </section>
+
+    <!-- Step 2: Address -->
+    <section class="step" id="bag-address" aria-label="Step 2 of 4: Address">
+      <div class="field">
+        <label class="field-label" for="co-name">Full name</label>
+        <input class="input" id="co-name" required autocomplete="name">
+        <p class="field-error">Enter the name on the parcel</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="co-street">Street address</label>
+        <input class="input" id="co-street" required autocomplete="street-address">
+        <p class="field-error">Enter a street and house number</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="co-city">City</label>
+          <input class="input" id="co-city" required autocomplete="address-level2">
+        </div>
+        <div class="field">
+          <label class="field-label" for="co-zip">Postcode</label>
+          <input class="input" id="co-zip" required autocomplete="postal-code" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="co-phone">Phone</label>
+        <input class="input" id="co-phone" type="tel" autocomplete="tel" aria-describedby="co-phone-hint">
+        <p class="field-hint" id="co-phone-hint">Optional. Only used for delivery updates.</p>
+      </div>
+      <div class="step-actions">
+        <a class="btn-text" href="#bag-cart">Back</a>
+        <a class="btn" href="#bag-payment">Continue to payment</a>
+      </div>
+    </section>
+
+    <!-- Step 3: Payment -->
+    <section class="step" id="bag-payment" aria-label="Step 3 of 4: Payment">
+      <div class="field">
+        <label class="field-label" for="co-card">Card number</label>
+        <input class="input" id="co-card" required autocomplete="cc-number" inputmode="numeric"
+          placeholder="1234 5678 9012 3456">
+        <p class="field-error">Enter the 16 digits on the front of your card</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="co-exp">Expiry</label>
+          <input class="input" id="co-exp" required autocomplete="cc-exp" placeholder="MM / YY">
+        </div>
+        <div class="field">
+          <label class="field-label" for="co-cvc">Security code</label>
+          <input class="input" id="co-cvc" required autocomplete="cc-csc" inputmode="numeric"
+            aria-describedby="co-cvc-hint">
+          <p class="field-hint" id="co-cvc-hint">3 digits on the back</p>
+        </div>
+      </div>
+      <div class="step-actions">
+        <a class="btn-text" href="#bag-address">Back</a>
+        <a class="btn" href="#bag-done">Place order, $255</a>
+      </div>
+    </section>
+
+    <!-- Step 4: Done. HCI (Social cue: praise) -->
+    <section class="step step-done" id="bag-done" aria-label="Step 4 of 4: Done">
+      <svg class="done-mark" aria-hidden="true"><use href="#flower" /></svg>
+      <h3>Thank you. Your order is placed.</h3>
+      <p>A lovely choice: the Heritage Silk Scarf is our most gifted piece. A confirmation is on its way to your
+        inbox.</p>
+      <button type="button" class="btn" popovertarget="bag" popovertargetaction="hide">Continue shopping</button>
+    </section>
+
+    <!-- HCI (No hidden costs): the full price is visible on every step before you pay -->
+    <dl class="totals">
+      <div><dt>Subtotal</dt><dd>$240</dd></div>
+      <div><dt>Shipping</dt><dd>$15</dd></div>
+      <div class="totals-sum"><dt>Total</dt><dd>$255</dd></div>
+    </dl>
+    <p class="demo-note">Demo checkout for a class project. Nothing is charged or sent.</p>
+  </div>
+
+</body>
+
+</html>

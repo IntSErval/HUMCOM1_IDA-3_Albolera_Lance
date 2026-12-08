@@ -1,0 +1,287 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to content" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - region "Shipping and returns" [ref=f1e3]:
+    - paragraph [ref=f1e4]:
+      - text: Complimentary shipping over $300 · Free returns within 30 days
+      - link "How it works" [ref=f1e5] [cursor=pointer]:
+        - /url: "#faq"
+  - banner [ref=f1e6]:
+    - navigation "Main" [ref=f1e7]:
+      - checkbox "Menu"
+      - link "La Peace" [ref=f1e8] [cursor=pointer]:
+        - /url: "#top"
+        - text: LaPeace
+      - generic [ref=f1e11]:
+        - link "Your account" [ref=f1e12] [cursor=pointer]:
+          - /url: "#footer"
+        - link "Wishlist" [ref=f1e16] [cursor=pointer]:
+          - /url: "#gifts"
+        - button "Your bag, 1 item" [ref=f1e19] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f1e23]: "1"
+          - text: "Your bag: 1 item"
+      - list [ref=f1e24]:
+        - listitem [ref=f1e25]:
+          - link "Women" [ref=f1e26] [cursor=pointer]:
+            - /url: "#women"
+        - listitem [ref=f1e27]:
+          - link "Men" [ref=f1e28] [cursor=pointer]:
+            - /url: "#men"
+        - listitem [ref=f1e29]:
+          - link "Kids & Baby" [ref=f1e30] [cursor=pointer]:
+            - /url: "#kids"
+        - listitem [ref=f1e31]:
+          - link "Home" [ref=f1e32] [cursor=pointer]:
+            - /url: "#home"
+        - listitem [ref=f1e33]:
+          - link "Gifts" [ref=f1e34] [cursor=pointer]:
+            - /url: "#gifts"
+        - listitem [ref=f1e35]:
+          - link "Discover" [ref=f1e36] [cursor=pointer]:
+            - /url: "#discover"
+        - listitem [ref=f1e37]:
+          - link "Sale" [ref=f1e38] [cursor=pointer]:
+            - /url: "#sale"
+  - main [ref=f1e39]:
+    - region "La Peace" [ref=f1e40]:
+      - generic [ref=f1e41]:
+        - heading "La Peace" [level=1] [ref=f1e42]:
+          - generic [aria-hidden] [ref=f1e43]: L
+          - generic [aria-hidden] [ref=f1e44]: A
+          - generic [aria-hidden] [ref=f1e47]: P
+          - generic [aria-hidden] [ref=f1e48]: E
+          - generic [aria-hidden] [ref=f1e49]: A
+          - generic [aria-hidden] [ref=f1e50]: C
+          - generic [aria-hidden] [ref=f1e51]: E
+        - paragraph [ref=f1e52]: "A house of quiet luxury. Timeless, unhurried pieces for those who dress with intention: old-money tailoring, heirloom fabrics and the kind of elegance that never needs to announce itself."
+        - paragraph [ref=f1e53]:
+          - link "Shop Women" [ref=f1e54] [cursor=pointer]:
+            - /url: "#women"
+          - link "Shop Men" [ref=f1e55] [cursor=pointer]:
+            - /url: "#men"
+    - region "Women and men" [ref=f1e56]:
+      - article [ref=f1e57]:
+        - link "Illustration of a woman in a blue halter gown and long white gloves, seated on a red velvet sofa The Ladies’ Atelier Shop Women" [ref=f1e58] [cursor=pointer]:
+          - /url: "#women"
+          - img "Illustration of a woman in a blue halter gown and long white gloves, seated on a red velvet sofa" [ref=f1e59]:
+            - generic [ref=f1e60]: LP
+          - generic [ref=f1e61]:
+            - heading "The Ladies’ Atelier" [level=2] [ref=f1e62]
+            - generic [ref=f1e63]: Shop Women
+      - article [ref=f1e64]:
+        - link "Illustration of a man in a navy suit lounging on a red velvet sofa The Gentleman’s Wardrobe Shop Men" [ref=f1e65] [cursor=pointer]:
+          - /url: "#men"
+          - img "Illustration of a man in a navy suit lounging on a red velvet sofa" [ref=f1e66]:
+            - generic [ref=f1e67]: LP
+          - generic [ref=f1e68]:
+            - heading "The Gentleman’s Wardrobe" [level=2] [ref=f1e69]
+            - generic [ref=f1e70]: Shop Men
+    - region "Navy wool, cream linen, nothing loud" [ref=f1e71]:
+      - heading "Navy wool, cream linen, nothing loud" [level=2] [ref=f1e72]
+      - paragraph [ref=f1e73]: Cashmere in cream and camel, navy tailoring cut close, and silk that drapes like water. Clothes meant to be handed down.
+      - link "Discover the Collection" [ref=f1e74] [cursor=pointer]:
+        - /url: "#women"
+    - region "The Gift Edit" [ref=f1e75]:
+      - generic [ref=f1e76]:
+        - heading "The Gift Edit" [level=2] [ref=f1e77]
+        - paragraph [ref=f1e78]: Small things, chosen to be kept
+      - list "Gift products" [ref=f1e79]:
+        - listitem [ref=f1e80]:
+          - link "Most gifted Heritage silk scarf in navy and gold The Heritage Silk Scarf $240" [ref=f1e81] [cursor=pointer]:
+            - /url: "#gifts"
+            - generic [ref=f1e82]: Most gifted
+            - img "Heritage silk scarf in navy and gold" [ref=f1e83]:
+              - generic [ref=f1e84]: LP
+            - heading "The Heritage Silk Scarf" [level=3] [ref=f1e85]
+            - paragraph [ref=f1e86]: $240
+        - listitem [ref=f1e87]:
+          - link [ref=f1e88] [cursor=pointer]:
+            - /url: "#gifts"
+            - img "Monogrammed leather card case" [ref=f1e89]:
+              - generic [ref=f1e90]: LP
+            - heading "Monogram Leather Card Case" [level=3] [ref=f1e91]
+            - paragraph [ref=f1e92]: $180
+        - listitem [ref=f1e93]:
+          - link [ref=f1e94] [cursor=pointer]:
+            - /url: "#gifts"
+            - img "Cashmere travel wrap in oatmeal" [ref=f1e95]:
+              - generic [ref=f1e96]: LP
+            - heading "Cashmere Travel Wrap" [level=3] [ref=f1e97]
+            - paragraph [ref=f1e98]: $420
+        - listitem [ref=f1e99]:
+          - link [ref=f1e100] [cursor=pointer]:
+            - /url: "#gifts"
+            - img "Gold signet ring" [ref=f1e101]:
+              - generic [ref=f1e102]: LP
+            - heading "Gilded Signet Ring" [level=3] [ref=f1e103]
+            - paragraph [ref=f1e104]: $310
+        - listitem [ref=f1e105]:
+          - link [ref=f1e106] [cursor=pointer]:
+            - /url: "#gifts"
+            - img "Linen robe in ivory" [ref=f1e107]:
+              - generic [ref=f1e108]: LP
+            - heading "Riviera Linen Robe" [level=3] [ref=f1e109]
+            - paragraph [ref=f1e110]: $260
+        - listitem [ref=f1e111]:
+          - link "Under $100 Scented candle in a navy glass vessel Maison Candle, Fig & Cedar $95" [ref=f1e112] [cursor=pointer]:
+            - /url: "#gifts"
+            - generic [ref=f1e113]: Under $100
+            - img "Scented candle in a navy glass vessel" [ref=f1e114]:
+              - generic [ref=f1e115]: LP
+            - heading "Maison Candle, Fig & Cedar" [level=3] [ref=f1e116]
+            - paragraph [ref=f1e117]: $95
+    - region "Little Heirs" [ref=f1e118]:
+      - 'link "Kids and baby collection: knitted cardigans and pleated shorts Little Heirs Shop Kids & Baby" [ref=f1e119] [cursor=pointer]':
+        - /url: "#kids"
+        - 'img "Kids and baby collection: knitted cardigans and pleated shorts" [ref=f1e120]':
+          - generic [ref=f1e121]: LP
+        - generic [ref=f1e122]:
+          - heading "Little Heirs" [level=2] [ref=f1e123]
+          - generic [ref=f1e124]: Shop Kids & Baby
+    - region "La Peace Maison" [ref=f1e125]:
+      - 'img "La Peace home collection: linen bedding and a marble side table" [ref=f1e126]':
+        - generic [ref=f1e127]: LP
+      - generic [ref=f1e128]:
+        - heading "La Peace Maison" [level=2] [ref=f1e129]
+        - paragraph [ref=f1e130]: Our philosophy, brought indoors. Washed linen, hand-thrown ceramics, brass that softens with age. Each piece is chosen to make a house feel like it has always been loved.
+        - link "Explore the Home Collection" [ref=f1e131] [cursor=pointer]:
+          - /url: "#home"
+    - region "30% off your first order" [ref=f1e132]:
+      - heading "30% off your first order" [level=2] [ref=f1e133]
+      - paragraph [ref=f1e134]: On select sale styles. Join our monthly letter and your code arrives straight away.
+      - generic [ref=f1e135]:
+        - generic [ref=f1e136]: Email address
+        - generic [ref=f1e137]:
+          - textbox "Email address" [ref=f1e138]:
+            - /placeholder: name@example.com
+          - button "Send my code" [ref=f1e139] [cursor=pointer]
+        - text: "!"
+        - paragraph [ref=f1e140]: One letter a month. Unsubscribe in one click.
+    - region "Questions, answered" [ref=f1e141]:
+      - generic [ref=f1e142]:
+        - heading "Questions, answered" [level=2] [ref=f1e143]
+        - paragraph [ref=f1e144]: Can’t find yours? Our client advisers reply within one business day.
+        - link "Contact client services" [ref=f1e145] [cursor=pointer]:
+          - /url: "#footer"
+      - generic [ref=f1e146]:
+        - group [ref=f1e147]:
+          - generic "How much is shipping, and how long does it take?" [ref=f1e148] [cursor=pointer]
+          - paragraph [ref=f1e149]: Shipping is complimentary on orders over $300 and $15 below that. Orders arrive in 2 to 4 business days. You always see the shipping cost in your bag before you pay.
+        - group [ref=f1e150]:
+          - generic "How do returns work?" [ref=f1e151] [cursor=pointer]
+        - group [ref=f1e152]:
+          - generic "I’m between two sizes. Which should I choose?" [ref=f1e153] [cursor=pointer]
+        - group [ref=f1e154]:
+          - generic "Can you gift wrap my order?" [ref=f1e155] [cursor=pointer]
+        - group [ref=f1e156]:
+          - generic "How do I unsubscribe from the letter?" [ref=f1e157] [cursor=pointer]
+  - contentinfo [ref=f1e158]:
+    - generic [ref=f1e159]:
+      - blockquote [ref=f1e165]:
+        - paragraph [ref=f1e166]: “We are what we repeatedly do. Excellence, then, is not an act, but a habit.”
+        - generic [ref=f1e167]: — Aristotle
+      - generic [ref=f1e168]:
+        - generic [ref=f1e169]:
+          - paragraph [ref=f1e170]: La Peace
+          - paragraph [ref=f1e171]: Timeless fashion for men, women, children and the home. Designed slowly, made to last.
+        - generic [ref=f1e172]:
+          - heading "Client services" [level=2] [ref=f1e173]
+          - list [ref=f1e174]:
+            - listitem [ref=f1e175]:
+              - link "Contact Us" [ref=f1e176] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e177]:
+              - link "Shipping & Returns" [ref=f1e178] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=f1e179]:
+              - link "Order Tracking" [ref=f1e180] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e181]:
+              - link "Book an Appointment" [ref=f1e182] [cursor=pointer]:
+                - /url: "#footer"
+        - generic [ref=f1e183]:
+          - heading "The house" [level=2] [ref=f1e184]
+          - list [ref=f1e185]:
+            - listitem [ref=f1e186]:
+              - link "Our Story" [ref=f1e187] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e188]:
+              - link "Craftsmanship" [ref=f1e189] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e190]:
+              - link "Sustainability" [ref=f1e191] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e192]:
+              - link "Careers" [ref=f1e193] [cursor=pointer]:
+                - /url: "#footer"
+        - generic [ref=f1e194]:
+          - heading "Legal" [level=2] [ref=f1e195]
+          - list [ref=f1e196]:
+            - listitem [ref=f1e197]:
+              - link "Company Information" [ref=f1e198] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e199]:
+              - link "Terms of Use" [ref=f1e200] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e201]:
+              - link "Privacy Notice" [ref=f1e202] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e203]:
+              - link "Privacy Rights Request" [ref=f1e204] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e205]:
+              - link "Accessibility Statement" [ref=f1e206] [cursor=pointer]:
+                - /url: "#footer"
+            - listitem [ref=f1e207]:
+              - link "Your Privacy Choices" [ref=f1e208] [cursor=pointer]:
+                - /url: "#footer"
+      - generic [ref=f1e209]:
+        - paragraph [ref=f1e210]:
+          - link "Read the La Peace Privacy Notice" [ref=f1e211] [cursor=pointer]:
+            - /url: "#footer"
+          - text: or
+          - link "contact us" [ref=f1e212] [cursor=pointer]:
+            - /url: "#footer"
+        - paragraph [ref=f1e213]: © Copyright 2026 La Peace Media LLC
+  - button "Help" [ref=f1e214] [cursor=pointer]
+  - dialog "Your bag" [ref=f1e221]:
+    - generic [ref=f1e222]:
+      - heading "Your bag" [level=2] [ref=f1e223]
+      - button "Close" [ref=f1e224] [cursor=pointer]
+    - list "Checkout steps" [ref=f1e227]:
+      - listitem [ref=f1e228]: Bag
+      - listitem [ref=f1e229]: Address
+      - listitem [ref=f1e230]: Payment
+      - listitem [ref=f1e231]: Done
+    - text: "! !"
+    - 'region "Step 3 of 4: Payment" [ref=f1e286]':
+      - generic [ref=f1e287]:
+        - generic [ref=f1e288]: Card number
+        - textbox "Card number" [ref=f1e289]:
+          - /placeholder: 1234 5678 9012 3456
+        - text: "!"
+      - generic [ref=f1e290]:
+        - generic [ref=f1e291]:
+          - generic [ref=f1e292]: Expiry
+          - textbox "Expiry" [ref=f1e293]:
+            - /placeholder: MM / YY
+        - generic [ref=f1e294]:
+          - generic [ref=f1e295]: Security code
+          - textbox "Security code" [ref=f1e296]
+          - paragraph [ref=f1e297]: 3 digits on the back
+      - generic [ref=f1e298]:
+        - link "Back" [ref=f1e299] [cursor=pointer]:
+          - /url: "#bag-address"
+        - link "Place order, $255" [ref=f1e300] [cursor=pointer]:
+          - /url: "#bag-done"
+    - generic [ref=f1e253]:
+      - generic [ref=f1e254]:
+        - term [ref=f1e255]: Subtotal
+        - definition [ref=f1e256]: $240
+      - generic [ref=f1e257]:
+        - term [ref=f1e258]: Shipping
+        - definition [ref=f1e259]: $15
+      - generic [ref=f1e260]:
+        - term [ref=f1e261]: Total
+        - definition [ref=f1e262]: $255
+    - paragraph [ref=f1e263]: Demo checkout for a class project. Nothing is charged or sent.

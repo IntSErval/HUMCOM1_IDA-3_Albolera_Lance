@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- NOTE: <head> holds info about the page; nothing in it shows on screen. charset lets curly quotes, ©
+       and é display correctly. -->
+  <meta charset="UTF-8">
+  <!-- NOTE: makes phones use their real screen width instead of zooming out to a desktop-sized page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- NOTE: the text on the browser tab -->
+  <title>Sustainability | La Peace</title>
+  <!-- NOTE: the short summary search engines show under the link -->
+  <meta name="description" content="La Peace commitments on materials, packaging and repairs.">
+  <!-- NOTE: connects to Google Fonts early, then loads the 2 site fonts: Cormorant Garamond (display & serif text) and Jost (body & UI text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <!-- NOTE: blank tab icon, so the browser does not ask for a missing favicon.ico -->
+  <link rel="icon" href="data:,">
+  <!-- NOTE: all styling for every page comes from the one shared style.css -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<!-- NOTE: inner page. Header, footer and help panel are the same on every page. -->
+  <!-- NOTE: hidden drawings reused on the page. <symbol> defines one, and <use href="#flower"/> stamps a
+       copy wherever it is needed. Copies take the text color of where they sit (currentColor). -->
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <symbol id="flower" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"
+      stroke-linecap="round" stroke-linejoin="round">
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(72 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(144 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(216 50 42)" />
+      <ellipse pathLength="1" cx="50" cy="27" rx="8" ry="15" transform="rotate(288 50 42)" />
+      <circle pathLength="1" cx="50" cy="42" r="5" />
+      <path pathLength="1" d="M50 60 C50 72 48 84 46 97" />
+      <path pathLength="1" d="M49 73 C38 66 30 70 25 78 C36 81 44 79 49 73 Z" />
+      <path pathLength="1" d="M48 85 C58 79 68 81 73 87 C62 91 54 90 48 85 Z" />
+    </symbol>
+    <!-- NOTE: thin X icon used by every Close button -->
+    <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+      stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+  </svg>
+
+  <!-- NOTE: hidden until a keyboard user presses Tab; jumps straight past the menu to the main content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NOTE: navy bar at the very top with the shipping and returns promise, stated up front so there are no
+       hidden costs -->
+  <div class="announce" role="region" aria-label="Shipping and returns">
+    <p>Complimentary shipping over $300 <span aria-hidden="true">·</span> Free returns within 30 days
+      <a href="shipping-returns.html">How it works</a></p>
+  </div>
+
+  <!-- NOTE: the header sticks to the top while you scroll. Logo centred, categories below, account /
+       wishlist / bag on the right. -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <!-- NOTE: phone menu without JavaScript: tapping the ☰ label ticks this hidden checkbox, and the CSS
+           slides the menu open while it is ticked -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+
+      <!-- NOTE: logo = "La" + flower drawing + "Peace". Clicking it returns to the home page. -->
+      <a class="logo" href="../index.html">La<svg class="logo-flower" aria-hidden="true">
+          <use href="#flower" />
+        </svg>Peace</a>
+
+      <!-- NOTE: account, wishlist and bag icons. data-tip shows a small label on hover or keyboard focus;
+           aria-label gives screen readers the same name. -->
+      <div class="nav-icons">
+        <a href="account.html" class="tip" data-tip="Your account" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+          </svg>
+        </a>
+        <a href="wishlist.html" class="tip" data-tip="Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
+          </svg>
+        </a>
+        <!-- NOTE: on inner pages the bag opens its own page (bag.html) instead of the home page's drawer -->
+        <a href="bag.html" class="tip" data-tip="Your bag: 1 item" aria-label="Your bag, 1 item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 8h14l-1 13H6z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-count" aria-hidden="true">1</span>
+        </a>
+      </div>
+
+      <!-- NOTE: category links. Each opens the home page and jumps to that section (index.html#women and so
+           on). -->
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li class="nav-item">
+          <a href="../index.html#women">Collections</a>
+          <ul class="nav-sub">
+            <li><a href="../index.html#women">Women</a></li>
+            <li><a href="../index.html#men">Men</a></li>
+            <li><a href="../index.html#kids">Kids &amp; Baby</a></li>
+            <li><a href="../index.html#home">Home</a></li>
+            <li><a href="../index.html#gifts">Gifts</a></li>
+            <li><a href="../index.html#discover">Discover</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="our-story.html">The House</a>
+          <ul class="nav-sub">
+            <li><a href="our-story.html">Our Story</a></li>
+            <li><a href="craftsmanship.html">Craftsmanship</a></li>
+            <li><a href="sustainability.html" aria-current="page">Sustainability</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="contact.html">Client Services</a>
+          <ul class="nav-sub">
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a href="order-tracking.html">Order Tracking</a></li>
+            <li><a href="appointment.html">Book an Appointment</a></li>
+            <li><a href="bag.html">Your Bag</a></li>
+            <li><a href="account.html">Your Account</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="company-information.html">Legal</a>
+          <ul class="nav-sub">
+            <li><a href="company-information.html">Company Information</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+            <li><a href="privacy.html">Privacy Notice</a></li>
+            <li><a href="privacy-request.html">Privacy Rights Request</a></li>
+            <li><a href="accessibility.html">Accessibility Statement</a></li>
+            <li><a href="privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </li>
+        <li><a href="../index.html#faq">Help &amp; FAQ</a></li>
+        <li><a href="../index.html#sale" class="nav-sale">Sale</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- NOTE: the main content of this page. id="main" is where the skip link lands. -->
+  <main id="main">
+    <!-- NOTE: title band at the top of the page. Its lines rise in one after another on load; style="--d:N"
+         sets each line's place in that order. The empty <i> cells in .trail make the cursor trail. -->
+    <section class="page-hero has-trail" aria-labelledby="page-title">
+      <div class="trail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <!-- NOTE: breadcrumb (Home / Section / This page): shows where you are and gives a one-click way back.
+           aria-current="page" marks this page. -->
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../index.html">Home</a></li><li>The house</li><li aria-current="page">Sustainability</li></ol></nav>
+      <p class="eyebrow">The house</p>
+      <h1 id="page-title">Sustainability</h1>
+      <p>Buy less, choose well, make it last. Our commitments, with the dates we will be held to.</p>
+    </section>
+    <!-- NOTE: one centred reading column for the story -->
+    <div class="editorial">
+      <div class="prose">
+          <section>
+            <h2>Longevity is the point</h2>
+          <p>The most sustainable garment is the one you still wear in twenty years. Everything we do starts there: timeless design, honest materials and a lifetime of repairs.</p>
+          </section>
+          <!-- NOTE: three key numbers in a row (stacked on phones) -->
+          <div class="stats">
+            <div><strong>100%</strong><span>traceable wool and cashmere by 2028</span></div>
+            <div><strong>0</strong><span>single-use plastic in our packaging by 2027</span></div>
+            <div><strong>Lifetime</strong><span>free repairs on tailoring and knitwear</span></div>
+          </div>
+          <section>
+            <h2>Materials</h2>
+          <p>We favour natural fibres that wear well and can be mended: wool, cashmere, linen, silk and vegetable-tanned leather, following traceable fibre frameworks from <a href="https://textileexchange.org/" target="_blank" rel="noopener noreferrer">Textile Exchange</a> and chemical-safety standards from <a href="https://www.oeko-tex.com/" target="_blank" rel="noopener noreferrer">OEKO-TEX</a>. Each season we publish where our main fabrics are woven.</p>
+          </section>
+          <section>
+            <h2>2026 Sustainability Benchmark &amp; Data</h2>
+            <p>Below is our current baseline across four measurable benchmarks, shown first as a horizontal bar chart (unit: percentage of collection or packaging meeting the standard) and repeated in full in the table beneath it.</p>
+
+            <!-- Data visualization (R11): HTML/CSS bar chart with title, units, axes, alt description, and source -->
+            <figure class="chart-figure" role="img" aria-labelledby="chart-title" aria-describedby="chart-desc">
+              <h3 class="chart-title" id="chart-title">Material Traceability &amp; Longevity Benchmarks (2026, % of Units)</h3>
+              <p class="chart-sub" id="chart-desc">Horizontal bar chart comparing four sustainability metrics on a 0% to 100% scale: Natural-Fibre Garments at 100%, Repairable Atelier Pieces at 92%, Plastic-Free Packaging at 84%, and Fully Traceable Wool &amp; Cashmere at 68%.</p>
+              <div class="chart-bars" aria-hidden="true">
+                <div class="chart-row">
+                  <span class="chart-label">Natural-Fibre Garments</span>
+                  <span class="chart-track"><span class="chart-fill chart-fill-100"></span></span>
+                  <span class="chart-val">100%</span>
+                </div>
+                <div class="chart-row">
+                  <span class="chart-label">Atelier-Repairable Pieces</span>
+                  <span class="chart-track"><span class="chart-fill chart-fill-92"></span></span>
+                  <span class="chart-val">92%</span>
+                </div>
+                <div class="chart-row">
+                  <span class="chart-label">Plastic-Free Packaging</span>
+                  <span class="chart-track"><span class="chart-fill chart-fill-84"></span></span>
+                  <span class="chart-val">84%</span>
+                </div>
+                <div class="chart-row">
+                  <span class="chart-label">Traceable Wool &amp; Cashmere</span>
+                  <span class="chart-track"><span class="chart-fill chart-fill-68"></span></span>
+                  <span class="chart-val">68%</span>
+                </div>
+              </div>
+              <div class="chart-axis" aria-hidden="true">
+                <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100% (Share of 2026 Collection)</span>
+              </div>
+              <figcaption class="chart-source">Source: La Peace Atelier Material &amp; Repair Audit, November 2026 (fictional class project dataset).</figcaption>
+            </figure>
+
+            <!-- Matching semantic HTML table (R5 & R11) -->
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>Table 1: Exact 2026 baseline figures and 2028 targets corresponding to the chart above.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Benchmark Category</th>
+                    <th scope="col">2026 Baseline (%)</th>
+                    <th scope="col">2028 Target (%)</th>
+                    <th scope="col">Verification Standard</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Natural-Fibre Garments</td>
+                    <td>100%</td>
+                    <td>100%</td>
+                    <td>Atelier Bill of Materials</td>
+                  </tr>
+                  <tr>
+                    <td>Atelier-Repairable Pieces</td>
+                    <td>92%</td>
+                    <td>100%</td>
+                    <td>Lifetime Repair Ledger</td>
+                  </tr>
+                  <tr>
+                    <td>Plastic-Free Packaging</td>
+                    <td>84%</td>
+                    <td>100%</td>
+                    <td>Recycled Board &amp; Cotton Offcuts</td>
+                  </tr>
+                  <tr>
+                    <td>Traceable Wool &amp; Cashmere</td>
+                    <td>68%</td>
+                    <td>100%</td>
+                    <td>Mill-to-Farm Lot Certificates</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h2>Packaging</h2>
+          <p>Our boxes are recycled board, our dust bags are cotton offcuts from our own atelier, and our tissue is printed with water-based ink.</p>
+          </section>
+          <section>
+            <h2>Honest reporting</h2>
+          <p>These are commitments, not finished achievements. We will report our progress each year on this page, including where we are behind.</p>
+          </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- NOTE: footer, the same on every page -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <!-- NOTE: line, flower, line. The two empty <span>s become the lines in CSS. -->
+      <div class="footer-ornament" aria-hidden="true"><span></span><svg>
+          <use href="#flower" />
+        </svg><span></span></div>
+
+      <!-- NOTE: the brand quote, shown large; <cite> names who said it -->
+      <blockquote class="footer-quote">
+        <p>“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”</p>
+        <cite>— Aristotle</cite>
+      </blockquote>
+
+      <!-- NOTE: every link opens a real page. class="sweep" gives each one the moving gold underline. -->
+      <div class="footer-cols">
+        <div>
+          <p class="footer-logo">La Peace</p>
+          <p class="footer-blurb">Timeless fashion for men, women, children and the home. Designed slowly, made to last.
+          </p>
+        </div>
+        <div>
+          <h2>Client services</h2>
+          <ul>
+            <li><a class="sweep" href="contact.html">Contact Us</a></li>
+            <li><a class="sweep" href="shipping-returns.html">Shipping &amp; Returns</a></li>
+            <li><a class="sweep" href="order-tracking.html">Order Tracking</a></li>
+            <li><a class="sweep" href="appointment.html">Book an Appointment</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>The house</h2>
+          <ul>
+            <li><a class="sweep" href="our-story.html">Our Story</a></li>
+            <li><a class="sweep" href="craftsmanship.html">Craftsmanship</a></li>
+            <li><a class="sweep" href="sustainability.html">Sustainability</a></li>
+            <li><a class="sweep" href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a class="sweep" href="company-information.html">Company Information</a></li>
+            <li><a class="sweep" href="terms.html">Terms of Use</a></li>
+            <li><a class="sweep" href="privacy.html">Privacy Notice</a></li>
+            <li><a class="sweep" href="privacy-request.html">Privacy Rights Request</a></li>
+            <li><a class="sweep" href="accessibility.html">Accessibility Statement</a></li>
+            <li><a class="sweep" href="privacy-choices.html">Your Privacy Choices</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NOTE: privacy link, copyright and a line saying the brand is fictional -->
+      <div class="footer-bottom">
+        <p><a href="privacy.html">Read the La Peace Privacy Notice</a> or <a href="contact.html">contact us</a></p>
+        <p>© Copyright 2026 La Peace Media LLC</p>
+        <p class="footer-demo">A class project. La Peace is a fictional brand; its policies are examples, not legal advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTE: Help button fixed to the bottom-right corner. popovertarget="help" opens the help panel below,
+       no JavaScript needed. -->
+  <button type="button" class="help-fab" popovertarget="help">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6" />
+      <circle cx="12" cy="17" r=".6" fill="currentColor" />
+    </svg>
+    Help
+  </button>
+
+  <!-- NOTE: help panel, a built-in HTML popover: hidden until opened, and Esc or a click outside closes it.
+       Quick answers first, then the FAQ and a person. -->
+  <div class="panel help-panel" id="help" popover role="dialog" aria-labelledby="help-title">
+    <div class="panel-head">
+      <h2 id="help-title">How can we help?</h2>
+      <button type="button" class="close" popovertarget="help" popovertargetaction="hide">
+        <svg aria-hidden="true"><use href="#icon-close" /></svg>Close
+      </button>
+    </div>
+    <!-- NOTE: three quick answers: <dt> is the topic, <dd> the answer -->
+    <dl class="quick-answers">
+      <div><dt>Shipping</dt><dd>Free over $300, otherwise $15. Arrives in 2 to 4 business days.</dd></div>
+      <div><dt>Returns</dt><dd>Free within 30 days, unworn with tags.</dd></div>
+      <div><dt>Sizing</dt><dd>Between sizes? Take the larger in tailoring, your usual in knitwear.</dd></div>
+      <div><dt>Contact</dt><dd>1-800-555-0142 · clientservices@lapeace.example</dd></div>
+    </dl>
+    <div class="panel-links">
+      <a class="btn btn-block" href="../index.html#faq">See all questions</a>
+      <a class="link-cta" href="contact.html">Talk to a client adviser</a>
+    </div>
+  </div>
+
+</body>
+
+</html>
