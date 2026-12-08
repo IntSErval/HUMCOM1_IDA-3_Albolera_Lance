@@ -1,4 +1,4 @@
-# HANDOFF: La Peace — Quiet Luxury Fashion & Home
+# README: La Peace — Quiet Luxury Fashion & Home
 
 ---
 
